@@ -1,0 +1,14 @@
+Log file created at: 2026/12/23 10:40:56
+Running on machine: ubuntu
+Running duration (h:mm:ss): 0:00:00
+Log line format: [IWEF]yyyymmdd hh:mm:ss.uuuuuu threadid file:line] msg
+[I20261223 10:40:56.144634 25338 DeviceManager.cpp:54] DeviceManager init ...
+[I20261223 10:40:56.145198 25338 LinuxPal.cpp:21] createObPal: create LinuxPal!
+[I20261223 10:40:56.169427 25338 EnumeratorLibusb.cpp:325] queryDevicesInfo done!
+[I20261223 10:40:56.169652 25338 DeviceManager.cpp:373] Current usb device port list::
+[I20261223 10:40:56.169683 25338 DeviceManager.cpp:375]         - 1-2.2.1-12.0 | USB Camera
+[I20261223 10:40:56.169706 25338 DeviceManager.cpp:362] No device matched!
+[I20261223 10:40:56.169981 25338 LinuxPal.cpp:142] Create PollingDeviceWatcher!
+[I20261223 10:40:56.170011 25338 DeviceManager.cpp:99] DeviceManager init  done!
+[I20261223 10:40:56.170022 25338 DeviceManager.cpp:50] DeviceManager construct done
+[I20261223 10:40:56.170029 25338 Context.cpp:51] Context created!

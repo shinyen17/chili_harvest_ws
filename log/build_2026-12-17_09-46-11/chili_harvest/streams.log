@@ -1,0 +1,21 @@
+[2.197s] Invoking command in '/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest': PYTHONPATH=/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/build --no-deps symlink_data
+[3.014s] running develop
+[3.205s] /usr/lib/python3/dist-packages/pkg_resources/__init__.py:116: PkgResourcesDeprecationWarning: None is an invalid version and will not be supported in a future release
+[3.206s]   warnings.warn(
+[3.587s] running egg_info
+[3.588s] writing chili_harvest.egg-info/PKG-INFO
+[3.589s] writing dependency_links to chili_harvest.egg-info/dependency_links.txt
+[3.589s] writing entry points to chili_harvest.egg-info/entry_points.txt
+[3.590s] writing requirements to chili_harvest.egg-info/requires.txt
+[3.590s] writing top-level names to chili_harvest.egg-info/top_level.txt
+[3.595s] reading manifest file 'chili_harvest.egg-info/SOURCES.txt'
+[3.598s] writing manifest file 'chili_harvest.egg-info/SOURCES.txt'
+[3.603s] running build_ext
+[3.604s] Creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages/chili-harvest.egg-link (link to .)
+[3.606s] Installing chili_console script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.607s] Installing chili_perception script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.607s] Installing harvest_control script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.607s] 
+[3.608s] Installed /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest
+[3.608s] running symlink_data
+[3.730s] Invoked command in '/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest' returned '0': PYTHONPATH=/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/build --no-deps symlink_data

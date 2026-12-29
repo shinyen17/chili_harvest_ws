@@ -1,0 +1,39 @@
+[2.199s] Invoking command in '/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest': PYTHONPATH=/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/build --no-deps symlink_data
+[2.991s] running develop
+[3.183s] /usr/lib/python3/dist-packages/pkg_resources/__init__.py:116: PkgResourcesDeprecationWarning: None is an invalid version and will not be supported in a future release
+[3.184s]   warnings.warn(
+[3.550s] running egg_info
+[3.551s] creating chili_harvest.egg-info
+[3.551s] writing chili_harvest.egg-info/PKG-INFO
+[3.552s] writing dependency_links to chili_harvest.egg-info/dependency_links.txt
+[3.552s] writing entry points to chili_harvest.egg-info/entry_points.txt
+[3.552s] writing requirements to chili_harvest.egg-info/requires.txt
+[3.552s] writing top-level names to chili_harvest.egg-info/top_level.txt
+[3.553s] writing manifest file 'chili_harvest.egg-info/SOURCES.txt'
+[3.557s] reading manifest file 'chili_harvest.egg-info/SOURCES.txt'
+[3.558s] writing manifest file 'chili_harvest.egg-info/SOURCES.txt'
+[3.564s] running build_ext
+[3.564s] Creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages/chili-harvest.egg-link (link to .)
+[3.566s] Installing chili_console script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.566s] Installing chili_perception script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.566s] Installing harvest_control script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+[3.567s] 
+[3.567s] Installed /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest
+[3.567s] running symlink_data
+[3.568s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index
+[3.568s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index
+[3.568s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index/packages
+[3.568s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/resource/chili_harvest -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index/packages
+[3.568s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/package.xml -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest
+[3.568s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+[3.568s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_console.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+[3.569s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_robot.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+[3.569s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_harvest.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+[3.569s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/config
+[3.569s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/config/chili_params.yaml -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/config
+[3.569s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/models
+[3.570s] creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+[3.570s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/index.html -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+[3.570s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/console.css -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+[3.570s] symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/console.js -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+[3.658s] Invoked command in '/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest' returned '0': PYTHONPATH=/home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/build --no-deps symlink_data

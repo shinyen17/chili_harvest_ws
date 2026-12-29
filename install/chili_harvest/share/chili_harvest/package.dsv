@@ -1,0 +1,9 @@
+source;share/chili_harvest/hook/pythonpath.ps1
+source;share/chili_harvest/hook/pythonpath.dsv
+source;share/chili_harvest/hook/pythonpath.sh
+source;share/chili_harvest/hook/ament_prefix_path.ps1
+source;share/chili_harvest/hook/ament_prefix_path.dsv
+source;share/chili_harvest/hook/ament_prefix_path.sh
+source;../../build/chili_harvest/share/chili_harvest/hook/pythonpath_develop.ps1
+source;../../build/chili_harvest/share/chili_harvest/hook/pythonpath_develop.dsv
+source;../../build/chili_harvest/share/chili_harvest/hook/pythonpath_develop.sh

@@ -1,0 +1,37 @@
+running develop
+/usr/lib/python3/dist-packages/pkg_resources/__init__.py:116: PkgResourcesDeprecationWarning: None is an invalid version and will not be supported in a future release
+  warnings.warn(
+running egg_info
+creating chili_harvest.egg-info
+writing chili_harvest.egg-info/PKG-INFO
+writing dependency_links to chili_harvest.egg-info/dependency_links.txt
+writing entry points to chili_harvest.egg-info/entry_points.txt
+writing requirements to chili_harvest.egg-info/requires.txt
+writing top-level names to chili_harvest.egg-info/top_level.txt
+writing manifest file 'chili_harvest.egg-info/SOURCES.txt'
+reading manifest file 'chili_harvest.egg-info/SOURCES.txt'
+writing manifest file 'chili_harvest.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/python3.10/site-packages/chili-harvest.egg-link (link to .)
+Installing chili_console script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+Installing chili_perception script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+Installing harvest_control script to /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/lib/chili_harvest
+
+Installed /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest
+running symlink_data
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index/packages
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/resource/chili_harvest -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/ament_index/resource_index/packages
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/package.xml -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_console.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_robot.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/launch/chili_harvest.launch.py -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/launch
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/config
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/config/chili_params.yaml -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/config
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/models
+creating /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/index.html -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/console.css -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web
+symbolically linking /home/robotic/workspaces/chili_harvest_ws/build/chili_harvest/web/console.js -> /home/robotic/workspaces/chili_harvest_ws/install/chili_harvest/share/chili_harvest/web

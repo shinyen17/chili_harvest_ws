@@ -1,0 +1,17 @@
+Log file created at: 2026/12/16 15:37:58
+Running on machine: ubuntu
+Running duration (h:mm:ss): 0:00:00
+Log line format: [IWEF]yyyymmdd hh:mm:ss.uuuuuu threadid file:line] msg
+[I20261216 15:37:58.505154 36584 DeviceManager.cpp:54] DeviceManager init ...
+[I20261216 15:37:58.505511 36584 LinuxPal.cpp:21] createObPal: create LinuxPal!
+[I20261216 15:37:58.527865 36584 EnumeratorLibusb.cpp:325] queryDevicesInfo done!
+[I20261216 15:37:58.527999 36584 DeviceManager.cpp:373] Current usb device port list::
+[I20261216 15:37:58.528016 36584 DeviceManager.cpp:375]         - 2-1.2.2-5.0 | Orbbec(R) Astra(TM) 3D Camera(F) Depth
+[I20261216 15:37:58.528024 36584 DeviceManager.cpp:375]         - 1-2.2.1-13.0 | USB Camera
+[W20261216 15:37:58.528052 36584 OpenNIDeviceInfo.cpp:172] New openni device matched.
+[I20261216 15:37:58.528072 36584 DeviceManager.cpp:345] Devices matched:
+[I20261216 15:37:58.528081 36584 DeviceManager.cpp:359]   - openniDevice = 1
+[I20261216 15:37:58.528293 36584 LinuxPal.cpp:142] Create PollingDeviceWatcher!
+[I20261216 15:37:58.528316 36584 DeviceManager.cpp:99] DeviceManager init  done!
+[I20261216 15:37:58.528326 36584 DeviceManager.cpp:50] DeviceManager construct done
+[I20261216 15:37:58.528334 36584 Context.cpp:51] Context created!

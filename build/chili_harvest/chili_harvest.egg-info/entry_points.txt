@@ -1,0 +1,5 @@
+[console_scripts]
+chili_console = chili_harvest.console_node:main
+chili_perception = chili_harvest.chili_perception:main
+harvest_control = chili_harvest.harvest_control:main
+

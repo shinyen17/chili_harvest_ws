@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chili Harvesting Robot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/console.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 9c6 1 9 7 6 14-2 4-8 7-14 5 6-2 9-6 8-12-1-3-1-5 0-7z' fill='%23C4321D'/%3E%3Cpath d='M17 9c0-3 2-5 5-6' stroke='%234C8A3B' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M17 9c6 1 9 7 6 14-2 4-8 7-14 5 6-2 9-6 8-12-1-3-1-5 0-7z" fill="var(--ripe)"/>
+      <path d="M17 9c0-3 2-5 5-6" stroke="var(--unripe)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Chili Harvesting Robot</h1>
+      <p class="brand-sub">Autonomous Robot Console</p>
+    </div>
+  </div>
+
+  <ul class="health" aria-label="System status">
+    <li data-comp="camera"><span class="dot"></span>Camera</li>
+    <li data-comp="robot"><span class="dot"></span>Arm</li>
+    <li data-comp="perception"><span class="dot"></span>Detection</li>
+    <li data-comp="controller"><span class="dot"></span>Controller</li>
+  </ul>
+
+  <div class="top-actions">
+    <div class="mode" role="radiogroup" aria-label="Arm mode">
+      <button role="radio" data-mode="dry" aria-checked="true">Dry run</button>
+      <button role="radio" data-mode="live" aria-checked="false">Live</button>
+    </div>
+    <button class="btn btn-stop" id="stopArm" title="Cancel the current motion and stop harvesting">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg>
+      Stop arm
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Camera">
+    <div class="stage-head">
+      <h2>Live view</h2>
+      <p class="stage-meta" id="feedMeta">Waiting for the camera</p>
+    </div>
+    <div class="feed" id="feed" data-state="none">
+      <img id="feedImg" alt="Live camera image with detected chilies">
+      <div class="feed-empty" id="feedEmpty">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="25" rx="4"/><circle cx="24" cy="25.5" r="7"/><path d="M17 13l3-5h8l3 5"/></svg>
+        <p class="feed-empty-title">No camera image yet</p>
+        <p class="feed-empty-text">Set up the camera to see what the robot sees.</p>
+        <button class="btn btn-primary" data-action="camera_setup">Set up camera</button>
+      </div>
+      <div class="feed-badge" id="feedBadge" hidden></div>
+    </div>
+    <ul class="legend" aria-label="How to read the image">
+      <li><span class="lg-box"></span>Box, label and confidence</li>
+      <li><span class="lg-mask"></span>Chili mask</li>
+      <li><span class="lg-stem"></span>Stem mask</li>
+      <li><span class="lg-cut"></span>Cut point</li>
+      <li><span class="lg-rej"></span>Rejected, not a chili</li>
+    </ul>
+
+    <ol class="rail" id="rail" aria-label="Harvest cycle">
+      <li data-phase="scan"><span class="node"></span><span class="rail-label">Scan</span></li>
+      <li data-phase="approach"><span class="node"></span><span class="rail-label">Approach</span></li>
+      <li data-phase="grip"><span class="node"></span><span class="rail-label">Grip</span></li>
+      <li data-phase="cut"><span class="node"></span><span class="rail-label">Cut</span></li>
+      <li data-phase="release"><span class="node"></span><span class="rail-label">Release</span></li>
+      <li data-phase="return"><span class="node"></span><span class="rail-label">Return</span></li>
+    </ol>
+    <p class="rail-note" id="railNote">The arm is not running</p>
+
+    <div class="sightings">
+      <div class="sightings-head">
+        <h2>Detection results</h2>
+        <button class="link-btn" id="toggleSettings" aria-expanded="false" aria-controls="settings">Detection settings</button>
+      </div>
+      <div class="tally" id="tally">
+        <div class="tally-item" data-k="ripe"><span class="swatch"></span><b>0</b><span>Ripe</span></div>
+        <div class="tally-item" data-k="semiripe"><span class="swatch"></span><b>0</b><span>Semi-ripe</span></div>
+        <div class="tally-item" data-k="unripe"><span class="swatch"></span><b>0</b><span>Unripe</span></div>
+        <div class="tally-item quiet" data-k="rejected"><span class="swatch"></span><b>0</b><span>Not a chili</span></div>
+      </div>
+      <dl class="metrics">
+        <div><dt>Latency</dt><dd id="mLat">–</dd><small>Camera image to result</small></div>
+        <div><dt>Inference</dt><dd id="mInf">–</dd><small>Both models, per frame</small></div>
+        <div><dt>Frame rate</dt><dd id="mFps">–</dd><small>Frames analysed per second</small></div>
+        <div><dt>Masks</dt><dd id="mMask">–</dd><small>Chilies with a segmentation mask</small></div>
+      </dl>
+      <ul class="det-list" id="detList"></ul>
+
+      <form class="settings" id="settings" hidden>
+        <p class="settings-intro">Changes apply immediately and are remembered by the console.</p>
+        <label class="field">
+          <span>Ripeness confidence <output data-for="ripeness_conf"></output></span>
+          <input type="range" name="ripeness_conf" min="0.2" max="0.95" step="0.05">
+          <small>For ripe chilies, which start a harvest. Raise it if objects are mistaken for ripe chilies.</small>
+        </label>
+        <label class="field">
+          <span>Semi-ripe / unripe confidence <output data-for="other_conf"></output></span>
+          <input type="range" name="other_conf" min="0.1" max="0.95" step="0.05">
+          <small>These are only counted, never harvested, so a lower value is safe.</small>
+        </label>
+        <label class="field">
+          <span>Segmentation confidence <output data-for="seg_conf"></output></span>
+          <input type="range" name="seg_conf" min="0.1" max="0.9" step="0.05">
+        </label>
+        <label class="field">
+          <span>Chili colour needed <output data-for="min_color_fraction" data-pct></output></span>
+          <input type="range" name="min_color_fraction" min="0" max="0.8" step="0.05">
+          <small>Share of the object that must be chili red or green.</small>
+        </label>
+        <label class="field">
+          <span>Zoom <output data-for="zoom"></output></span>
+          <input type="range" name="zoom" min="1" max="3" step="0.25">
+          <small>Enlarges the middle of the image so chilies further away are found. 1 = off.</small>
+        </label>
+        <label class="switch"><input type="checkbox" name="color_fallback"><span>Guess ripeness from colour when the ripeness model misses a chili</span></label>
+        <label class="switch"><input type="checkbox" name="require_seg_match"><span>Both models must agree (ripe chilies)</span></label>
+        <label class="switch"><input type="checkbox" name="color_check"><span>Check chili colour</span></label>
+        <label class="switch"><input type="checkbox" name="show_rejected"><span>Show rejected objects on the image</span></label>
+        <button type="button" class="link-btn" data-action="reset_settings">Forget saved settings</button>
+      </form>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Controls">
+    <section class="block harvest">
+      <h2>Harvesting</h2>
+      <p class="state-big" id="stateBig">Not running</p>
+      <p class="state-sub" id="stateSub">Start the system below, then start harvesting.</p>
+      <div class="progress" id="stableBar" hidden><span></span></div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-wide" id="harvestBtn" data-action="enable" disabled>Start harvesting</button>
+      </div>
+      <button class="btn btn-quiet btn-wide" data-action="go_scan" id="scanBtn" disabled>Return to scan pose</button>
+      <dl class="tally-line">
+        <div><dt>Harvests</dt><dd id="nCycles">0</dd></div>
+        <div><dt>Successful</dt><dd id="nOk">0</dd></div>
+        <div><dt>Success rate</dt><dd id="rate">–</dd></div>
+      </dl>
+    </section>
+
+    <section class="block target">
+      <h2>Cut point</h2>
+      <div class="xyz" id="xyz">
+        <div><span>x</span><b id="tx">–</b></div>
+        <div><span>y</span><b id="ty">–</b></div>
+        <div><span>z</span><b id="tz">–</b></div>
+      </div>
+      <p class="hint" id="targetNote">Millimetres from the arm base. Appears when a ripe chili and its stem are found.</p>
+    </section>
+
+    <section class="block setup">
+      <div class="setup-head">
+        <h2>System</h2>
+        <button class="btn btn-primary btn-sm" data-action="start_all" id="startAll">Start everything</button>
+      </div>
+      <p class="setup-msg" id="setupMsg" hidden></p>
+      <ol class="steps">
+        <li data-comp="camera">
+          <span class="step-dot"></span>
+          <div class="step-text"><b>Camera</b><span class="step-detail"></span></div>
+          <div class="step-btns"><button class="btn btn-sm btn-quiet btn-icon" data-restart="camera" title="Restart" aria-label="Restart" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg></button><button class="btn btn-sm btn-quiet" data-start="camera">Set up</button></div>
+        </li>
+        <li data-comp="robot">
+          <span class="step-dot"></span>
+          <div class="step-text"><b>Arm and MoveIt</b><span class="step-detail"></span></div>
+          <div class="step-btns"><button class="btn btn-sm btn-quiet btn-icon" data-restart="robot" title="Restart" aria-label="Restart" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg></button><button class="btn btn-sm btn-quiet" data-start="robot">Start</button></div>
+        </li>
+        <li data-comp="perception">
+          <span class="step-dot"></span>
+          <div class="step-text"><b>Detection</b><span class="step-detail"></span></div>
+          <div class="step-btns"><button class="btn btn-sm btn-quiet btn-icon" data-restart="perception" title="Restart" aria-label="Restart" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg></button><button class="btn btn-sm btn-quiet" data-start="perception">Start</button></div>
+        </li>
+        <li data-comp="controller">
+          <span class="step-dot"></span>
+          <div class="step-text"><b>Harvest controller</b><span class="step-detail"></span></div>
+          <div class="step-btns"><button class="btn btn-sm btn-quiet btn-icon" data-restart="controller" title="Restart" aria-label="Restart" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg></button><button class="btn btn-sm btn-quiet" data-start="controller">Start</button></div>
+        </li>
+      </ol>
+      <label class="switch"><input type="checkbox" id="hwSwitch"><span>Use the real arm servos</span></label>
+      <button class="btn btn-quiet btn-wide btn-restart-all" data-action="restart_all" id="restartAll">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg>
+        Restart everything
+      </button>
+      <button class="btn btn-stop btn-wide" data-action="stop_all">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg>
+        Stop everything
+      </button>
+    </section>
+  </aside>
+
+  <section class="records">
+    <div class="records-col">
+      <h2>Recent harvests</h2>
+      <table class="cycles">
+        <thead><tr><th>Time</th><th>Result</th><th>Cut point (mm)</th><th>Duration</th></tr></thead>
+        <tbody id="cycleRows"><tr class="empty"><td colspan="4">No harvests yet. Each attempt appears here and in cycles.csv.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="records-col">
+      <div class="log-head">
+        <h2>Logs</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-log="activity">Activity</button>
+          <button role="tab" aria-selected="false" data-log="camera">Camera</button>
+          <button role="tab" aria-selected="false" data-log="robot">Arm</button>
+          <button role="tab" aria-selected="false" data-log="perception">Detection</button>
+          <button role="tab" aria-selected="false" data-log="controller">Controller</button>
+        </div>
+      </div>
+      <pre class="log" id="log" tabindex="0"></pre>
+    </div>
+  </section>
+</main>
+
+<dialog id="liveDialog" class="dialog">
+  <h2>Switch to live mode?</h2>
+  <p>The arm will move for real and the cutter will close. Keep people, hands and cables clear of the arm, and stay within reach of the servo power switch.</p>
+  <div class="dialog-actions">
+    <button class="btn btn-quiet" value="cancel" id="liveCancel">Keep dry run</button>
+    <button class="btn btn-danger" value="confirm" id="liveConfirm">Switch to live</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/console.js"></script>
+</body>
+</html>
