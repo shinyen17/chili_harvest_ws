@@ -3,18 +3,9 @@
 Chili ripeness detection + stem cutting on the cocoabot arm, with a web console.
 Overlay on top of cocoabot_ws.
 
-## Fresh install (replacing an old copy)
-
-    # 1. keep your models OUTSIDE the workspace so reinstalling never deletes them
-    mkdir -p ~/chili_models
-    cp ~/workspaces/chili_harvest_ws/src/chili_harvest/models/*.pt ~/chili_models/   # if the old copy exists
-
-    # 2. replace the workspace
+## Fresh install 
     cd ~/workspaces
-    rm -rf chili_harvest_ws
     unzip ~/Downloads/chili_harvest_ws.zip
-
-    # 3. build
     source /opt/ros/humble/setup.bash
     source ~/workspaces/cocoabot_ws/install/setup.bash
     cd ~/workspaces/chili_harvest_ws
@@ -39,22 +30,10 @@ http://<robot-pc-ip>:8080. Anyone on that network can then control the arm.
 
 ## Run in terminals (without the console)
 
-    1) ros2 launch orbbec_camera astra.launch.xml              # + your depth_format fix if needed
+    1) ros2 launch orbbec_camera gemini.launch.xml              # + your depth_format fix if needed
     2) ros2 launch chili_harvest chili_robot.launch.py
     3) ros2 launch chili_harvest chili_harvest.launch.py       # dry run by default
     4) ros2 service call /chili/enable std_srvs/srv/SetBool "{data: true}"
-
-## False detections (hands, table legs)
-
-Every ripeness box must pass five checks before it counts:
-1. size: not tiny, not filling the frame (max_box_frac)
-2. both models agree: the segmentation model also sees a chili there (require_seg_match)
-3. colour: enough vivid red / orange / green pixels (color_check, min_color_fraction)
-4. shape: elongated like a chili (min_elongation)
-5. seen in 3 of the last 5 frames (confirm_frames, confirm_window)
-Rejected objects show as grey dashed boxes labelled "not a chili". Tune live under
-"Detection settings" in the console. The lasting fix is to add 50-100 photos of hands,
-table legs and lab background (no labels) to the training set and retrain.
 
 ## Topics and services
     /chili/harvest_target     PointStamped (base_link), nearest confirmed ripe chili
